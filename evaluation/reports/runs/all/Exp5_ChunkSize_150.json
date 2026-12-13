@@ -1,0 +1,982 @@
+{
+  "experiment": "Exp5_ChunkSize_150",
+  "group": "chunk_size_ablation",
+  "timestamp": "2026-12-13T15:53:11.788335+00:00",
+  "git_commit": "uncommitted",
+  "config": {
+    "strategy": "hybrid_rerank",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "chunk_size": 150,
+    "chunk_overlap": 25,
+    "top_k": 5,
+    "rrf_k": 60,
+    "rerank_top_n": 20,
+    "num_chunks": 29,
+    "num_questions": 120
+  },
+  "retrieval": {
+    "evaluated_answerable_queries": 100.0,
+    "precision@1": 0.91,
+    "recall@1": 0.7717,
+    "hit_rate@1": 0.91,
+    "mrr@1": 0.91,
+    "ndcg@1": 0.91,
+    "precision@3": 0.39,
+    "recall@3": 0.9133,
+    "hit_rate@3": 0.99,
+    "mrr@3": 0.95,
+    "ndcg@3": 0.9016,
+    "precision@5": 0.248,
+    "recall@5": 0.9433,
+    "hit_rate@5": 0.99,
+    "mrr@5": 0.95,
+    "ndcg@5": 0.9175,
+    "precision@10": 0.13,
+    "recall@10": 0.9733,
+    "hit_rate@10": 1.0,
+    "mrr@10": 0.9513,
+    "ndcg@10": 0.9292
+  },
+  "recall@5_ci_95": [
+    0.9433,
+    0.9083,
+    0.975
+  ],
+  "generation": {
+    "faithfulness": 0.9069,
+    "context_precision": 0.7714,
+    "context_recall": 0.7861,
+    "answer_relevancy": 0.4827,
+    "answer_correctness": 0.3953,
+    "citation_accuracy": 0.8278
+  },
+  "reliability": {
+    "total_examples": 120,
+    "evaluated_examples": 120,
+    "failed_examples": 0,
+    "evaluation_failure_rate": 0.0,
+    "correct_refusal_rate": 0.95,
+    "false_refusal_rate": 0.1,
+    "unsupported_claim_rate": 0.1978,
+    "citation_validity_rate": 1.0
+  },
+  "category_hit_rate_at_5": {
+    "ambiguous": 0.9333,
+    "conceptual": 1.0,
+    "factual_lookup": 1.0,
+    "multi_hop": 1.0,
+    "technical_terminology": 1.0
+  },
+  "latency": {
+    "p50_ms": 1929.96,
+    "p95_ms": 3914.95,
+    "mean_ms": 2342.1,
+    "avg_embedding_ms": 131.66,
+    "avg_rerank_ms": 2203.32
+  },
+  "cost": {
+    "local_api_cost_per_1k_usd": 0.0,
+    "projected_gpt4o_mini_cost_per_1k_usd": 0.0592,
+    "avg_input_tokens": 246.9,
+    "avg_output_tokens": 36.9
+  },
+  "failures": {
+    "total": 44,
+    "by_category": {
+      "generation_failure": 29,
+      "abstention_failure": 11,
+      "context_construction_failure": 3,
+      "ranking_failure": 1
+    },
+    "cases": [
+      {
+        "question_id": "F02",
+        "question": "What is the gRPC client deadline between internal CloudScale services?",
+        "category": "factual_lookup",
+        "expected_answer": "1200 milliseconds (grpc_deadline_ms=1200).",
+        "actual_answer": "Service-to-Service Communication and Deadlines Internal synchronous calls between the API Gateway and downstream Order, Inventory, and Billing services use gRPC over mutual TLS (mTLS). [C1] Every gRPC client enforces a strict 1200 millisecond deadline (`grpc_deadline_ms=1200`) and wraps downstream calls in a circuit breaker that opens after 5 consecutive 5xx failures within a 10-second sliding window. [C1]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "06_customer_sla_enterprise.docx",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F03",
+        "question": "How long does the CloudScale circuit breaker stay open after tripping?",
+        "category": "factual_lookup",
+        "expected_answer": "30 seconds before allowing 3 half-open probe requests.",
+        "actual_answer": "Every gRPC client enforces a strict 1200 millisecond deadline (`grpc_deadline_ms=1200`) and wraps downstream calls in a circuit breaker that opens after 5 consecutive 5xx failures within a 10-second sliding window. [C2] Once open, the circuit breaker remains tripped for 30 seconds before allowing 3 half-open probe requests. [C2] CloudScale guarantees a Monthly Uptime Percentage of 99.95% for Enterprise tier customers and 99.90% for Growth tier customers. [C1]",
+        "retrieved_doc_ids": [
+          "06_customer_sla_enterprise.docx",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.67); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "F05",
+        "question": "How often are JWKS public keys refreshed at the edge gateway?",
+        "category": "factual_lookup",
+        "expected_answer": "Every 6 hours.",
+        "actual_answer": "User session tokens are never stored in Redis; instead, stateless short-lived JWTs with a 15-minute expiry are validated locally at the edge gateway using cached JWKS public keys refreshed every 6 hours. [C1]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "03_api_security_policy.pdf",
+          "04_incident_postmortem_2026_09.pdf",
+          "08_remote_engineering_handbook.txt"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F06",
+        "question": "What is shared_buffers set to on the 32 GB RAM PostgreSQL nodes?",
+        "category": "factual_lookup",
+        "expected_answer": "8GB (25% of system RAM).",
+        "actual_answer": "Memory and Query Planner Settings Production vector search nodes run PostgreSQL 16.4 with `pgvector` 0.7.4 on 32 GB RAM NVMe instances. [C1] Set `shared_buffers = 8GB` (25% of system RAM), `effective_cache_size = 24GB`, and `work_mem = 64MB` to keep hash joins and sort operations in memory without exhausting RAM under concurrent connections. [C1]",
+        "retrieved_doc_ids": [
+          "02_postgres_pgvector_runbook.md",
+          "06_customer_sla_enterprise.docx",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F08",
+        "question": "What is the maximum allowed file upload size in the API security policy?",
+        "category": "factual_lookup",
+        "expected_answer": "25 MB.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "03_api_security_policy.pdf",
+          "02_postgres_pgvector_runbook.md",
+          "07_kubernetes_deployment_notes.txt"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "F11",
+        "question": "How many attempts before a failed export job moves to exports.dlq?",
+        "category": "factual_lookup",
+        "expected_answer": "4 consecutive failed attempts.",
+        "actual_answer": "Each worker has a visibility timeout of 180 seconds and moves messages that fail 4 consecutive attempts into `exports.dlq` (Dead Letter Queue) for manual inspection by the on-call engineer. [C1] Asynchronous Worker Queues Background export jobs (CSV and PDF invoices) run on dedicated worker pods reading from the `exports.jobs` queue. [C1]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "05_ml_serving_guidelines.docx",
+          "04_incident_postmortem_2026_09.pdf",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F12",
+        "question": "After how many days are telemetry.events.v2 Kafka events archived to Parquet?",
+        "category": "factual_lookup",
+        "expected_answer": "7 days.",
+        "actual_answer": "Events older than 7 days are compacted and archived to cold object storage in Parquet format. [C1] Ingestion and Event Streaming CloudScale processes incoming telemetry events through Apache Kafka topic `telemetry.events.v2` configured with 24 partitions and a replication factor of 3. [C1]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "08_remote_engineering_handbook.txt",
+          "04_incident_postmortem_2026_09.pdf",
+          "07_kubernetes_deployment_notes.txt",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F13",
+        "question": "What is random_page_cost set to on NVMe PostgreSQL instances?",
+        "category": "factual_lookup",
+        "expected_answer": "1.1.",
+        "actual_answer": "Set `random_page_cost = 1.1` because NVMe SSD random reads nearly match sequential read speed. [C1] Memory and Query Planner Settings Production vector search nodes run PostgreSQL 16.4 with `pgvector` 0.7.4 on 32 GB RAM NVMe instances. [C1]",
+        "retrieved_doc_ids": [
+          "02_postgres_pgvector_runbook.md",
+          "06_customer_sla_enterprise.docx",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_doc_ids": [
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F19",
+        "question": "What embedding dimension and token window does BAAI/bge-small-en-v1.5 have?",
+        "category": "factual_lookup",
+        "expected_answer": "384 dimensions and a 512-token context window.",
+        "actual_answer": "DocuMind standardizes on BAAI/bge-small-en-v1.5 (384 dimensions, 512-token context window) for dense retrieval because it fits within 135 MB in FP32 and encodes 32-chunk batches in under 90 ms on a 2-vCPU container. [C1] HNSW Vector Index Parameters For 384-dimensional normalized `BAAI/bge-small-en-v1.5` embeddings, build the HNSW index with `vector_cosine_ops`, `m = 16`, and `ef_construction = 64`. [C2] Component | Model / Algorithm | Target Latency Budget | Notes Dense Encoder | BAAI/bge-small-en-v1.5 | < 25 ms / query | 384-dim L2-normalized Sparse Retriever | BM25Okapi / pg tsvector | < 15 ms / query | Preserves hyphenated terms Fusion | RRF (k=60) | < 2 ms / query | Rank-based combination Reranker | ms-marco-MiniLM-L-6-v2 | < 180 ms / 20 pairs | CPU-friendly 6-layer MiniLM. [C3]",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.33); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "F21",
+        "question": "What is the Monthly Uptime Percentage SLA for Enterprise tier customers?",
+        "category": "factual_lookup",
+        "expected_answer": "99.95% (99.90% for Growth tier).",
+        "actual_answer": "CloudScale guarantees a Monthly Uptime Percentage of 99.95% for Enterprise tier customers and 99.90% for Growth tier customers. [C1] If monthly uptime falls between 99.90% and 99.95% for Enterprise accounts, the customer receives a 10% monthly fee credit; between 99.00% and 99.90% grants a 25% credit; and below 99.00% grants a 50% credit. [C2]",
+        "retrieved_doc_ids": [
+          "06_customer_sla_enterprise.docx",
+          "08_remote_engineering_handbook.txt",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.50); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "F23",
+        "question": "What is the first response target for a P1 Critical support ticket?",
+        "category": "factual_lookup",
+        "expected_answer": "15 minutes, with updates every 30 minutes.",
+        "actual_answer": "Severity | Definition | First Response Target | Update Cadence P1 (Critical) | Production outage or >10% error rate | 15 minutes | Every 30 minutes P2 (High) | Degraded performance without full outage | 1 hour | Every 2 hours P3 (Normal) | Non-blocking bug or configuration question | 8 business hours | Daily. [C1]",
+        "retrieved_doc_ids": [
+          "06_customer_sla_enterprise.docx",
+          "08_remote_engineering_handbook.txt",
+          "04_incident_postmortem_2026_09.pdf",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "F26",
+        "question": "Which endpoint is used for the Kubernetes readiness probe?",
+        "category": "factual_lookup",
+        "expected_answer": "GET /ready.",
+        "actual_answer": "Health Probes and Graceful Shutdown Configure the Kubernetes liveness probe on GET /health with initialDelaySeconds=15 and periodSeconds=10, and configure the readiness probe on GET /ready so traffic is routed only after database connectivity passes. [C1]",
+        "retrieved_doc_ids": [
+          "07_kubernetes_deployment_notes.txt",
+          "03_api_security_policy.pdf",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_doc_ids": [
+          "07_kubernetes_deployment_notes.txt"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "C07",
+        "question": "Why does DocuMind restrict the cross-encoder reranker to the top 20 candidates?",
+        "category": "conceptual",
+        "expected_answer": "Cross-encoder scoring scales linearly with candidate count; capping at 20 keeps CPU inference under 180 ms and prevents CPU saturation.",
+        "actual_answer": "For second-stage reranking, cross-encoder/ms-marco-MiniLM-L-6-v2 is restricted to the top 20 RRF candidates to keep CPU reranking overhead under 180 ms. [C1] Root Cause Analysis A routine deployment accidentally increased the cross-encoder reranking candidate pool (`rerank_top_n`) from 20 to 120 on CPU-only inference workers. [C2] Because cross-encoder scoring scales linearly with the number of query-passage pairs, CPU saturation triggered gRPC gateway timeouts at 1200 ms. [C2]",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.67); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "C11",
+        "question": "How did the retry storm amplify incident INC-2026-0914?",
+        "category": "conceptual",
+        "expected_answer": "Clients retrying without jittered backoff multiplied load by 4x and exhausted all 40 PgBouncer connections.",
+        "actual_answer": "Executive Summary and Impact On September 14, 2026, between 14:12 UTC and 14:49 UTC (37 minutes total duration), the DocuMind query service experienced a 42% HTTP 503 error rate and p99 latency surged from 310 ms to 8,400 ms. [C1] Approximately 18,400 search requests failed during the incident window. [C1] Downstream clients without jittered exponential backoff immediately retried, creating a 4x retry storm that exhausted the PgBouncer connection pool of 40 connections. [C2]",
+        "retrieved_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "08_remote_engineering_handbook.txt",
+          "03_api_security_policy.pdf",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.67); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "C13",
+        "question": "Why is BAAI/bge-small-en-v1.5 chosen as the standard dense encoder?",
+        "category": "conceptual",
+        "expected_answer": "It fits in 135 MB FP32 and encodes 32-chunk batches in under 90 ms on a 2-vCPU container.",
+        "actual_answer": "Component | Model / Algorithm | Target Latency Budget | Notes Dense Encoder | BAAI/bge-small-en-v1.5 | < 25 ms / query | 384-dim L2-normalized Sparse Retriever | BM25Okapi / pg tsvector | < 15 ms / query | Preserves hyphenated terms Fusion | RRF (k=60) | < 2 ms / query | Rank-based combination Reranker | ms-marco-MiniLM-L-6-v2 | < 180 ms / 20 pairs | CPU-friendly 6-layer MiniLM. [C2] DocuMind standardizes on BAAI/bge-small-en-v1.5 (384 dimensions, 512-token context window) for dense retrieval because it fits within 135 MB in FP32 and encodes 32-chunk batches in under 90 ms on a 2-vCPU container. [C1] HNSW Vector Index Parameters For 384-dimensional normalized `BAAI/bge-small-en-v1.5` embeddings, build the HNSW index with `vector_cosine_ops`, `m = 16`, and `ef_construction = 64`. [C3]",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "02_postgres_pgvector_runbook.md",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.33); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "C20",
+        "question": "When are SLA downtime exclusions applied?",
+        "category": "conceptual",
+        "expected_answer": "For scheduled maintenance announced 72 hours ahead and customer-caused HTTP 429 rate-limit throttling.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "06_customer_sla_enterprise.docx",
+          "08_remote_engineering_handbook.txt",
+          "07_kubernetes_deployment_notes.txt",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_doc_ids": [
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "M01",
+        "question": "How did the rerank_top_n change in INC-2026-0914 violate the ML serving guidelines and what cap prevents it?",
+        "category": "multi_hop",
+        "expected_answer": "INC-2026-0914 raised rerank_top_n to 120, violating the ML guideline of capping ms-marco-MiniLM-L-6-v2 at 20 pairs (<180 ms); a Pydantic schema cap of rerank_top_n <= 50 was added.",
+        "actual_answer": "Corrective Action Items First, enforce a hard validation cap of `rerank_top_n <= 50` in Pydantic API schemas. [C1] Rolling back `rerank_top_n` to 20 and temporarily shedding non-critical batch evaluation traffic restored p95 latency below 250 ms by 14:49 UTC. [C1] Root Cause Analysis A routine deployment accidentally increased the cross-encoder reranking candidate pool (`rerank_top_n`) from 20 to 120 on CPU-only inference workers. [C2]",
+        "retrieved_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.67); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "M03",
+        "question": "What gRPC timeout in CloudScale architecture was triggered when INC-2026-0914 saturated CPU?",
+        "category": "multi_hop",
+        "expected_answer": "The 1200 ms gRPC client deadline (grpc_deadline_ms=1200).",
+        "actual_answer": "Because cross-encoder scoring scales linearly with the number of query-passage pairs, CPU saturation triggered gRPC gateway timeouts at 1200 ms. [C1]",
+        "retrieved_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "01_cloudscale_architecture.md",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "M04",
+        "question": "If a 37-minute production outage causes a 42% HTTP 503 error rate, what SLA severity and response target apply?",
+        "category": "multi_hop",
+        "expected_answer": "P1 (Critical) because it is >10% error rate, requiring a 15-minute first response and updates every 30 minutes.",
+        "actual_answer": "Executive Summary and Impact On September 14, 2026, between 14:12 UTC and 14:49 UTC (37 minutes total duration), the DocuMind query service experienced a 42% HTTP 503 error rate and p99 latency surged from 310 ms to 8,400 ms. [C1] Severity | Definition | First Response Target | Update Cadence P1 (Critical) | Production outage or >10% error rate | 15 minutes | Every 30 minutes P2 (High) | Degraded performance without full outage | 1 hour | Every 2 hours P3 (Normal) | Non-blocking bug or configuration question | 8 business hours | Daily. [C2]",
+        "retrieved_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "06_customer_sla_enterprise.docx",
+          "03_api_security_policy.pdf",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.50); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "M09",
+        "question": "How do the API security policy and Kubernetes notes coordinate on HTTP request tracking and readiness?",
+        "category": "multi_hop",
+        "expected_answer": "Kubernetes routes traffic only when GET /ready confirms DB connectivity, and every authenticated call logs an X-Request-ID kept for 365 days.",
+        "actual_answer": "Audit Logging and Data Retention Every authenticated API call must emit a structured JSON log containing a UUIDv4 X-Request-ID, client IP hash, endpoint path, HTTP status code, and latency in milliseconds. [C4] Health Probes and Graceful Shutdown Configure the Kubernetes liveness probe on GET /health with initialDelaySeconds=15 and periodSeconds=10, and configure the readiness probe on GET /ready so traffic is routed only after database connectivity passes. [C1] Container Resource Requests and Limits API pods serving Sentence Transformers embeddings request 500m CPU and 1Gi memory, with hard limits set at 2000m CPU and 2Gi memory. [C3]",
+        "retrieved_doc_ids": [
+          "07_kubernetes_deployment_notes.txt",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf",
+          "07_kubernetes_deployment_notes.txt"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.33); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "M11",
+        "question": "What happens when an export worker pod exceeds its 2Gi memory limit or fails a job 4 times?",
+        "category": "multi_hop",
+        "expected_answer": "Exceeding 2Gi causes OOMKilled (exit code 137); failing an export job 4 times sends the message to exports.dlq.",
+        "actual_answer": "Asynchronous Worker Queues Background export jobs (CSV and PDF invoices) run on dedicated worker pods reading from the `exports.jobs` queue. [C1] Each worker has a visibility timeout of 180 seconds and moves messages that fail 4 consecutive attempts into `exports.dlq` (Dead Letter Queue) for manual inspection by the on-call engineer. [C1]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "07_kubernetes_deployment_notes.txt",
+          "04_incident_postmortem_2026_09.pdf",
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "07_kubernetes_deployment_notes.txt"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "M13",
+        "question": "If an engineer proposes adding a new column to document_chunks and deploying a new embedding model, what two governance processes apply?",
+        "category": "multi_hop",
+        "expected_answer": "An RFC reviewed by two senior engineers for 48 hours, plus passing CI gates (Recall@5>=0.80, MRR@10>=0.70, Refusal>=0.85) and a 5% 24h canary.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "02_postgres_pgvector_runbook.md",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "08_remote_engineering_handbook.txt",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [
+          "91c7647b-443a-4e9f-b856-e01eb038b3a3"
+        ],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "M14",
+        "question": "What happens to a client exceeding the 60 req/min search rate limit under the API Security Policy and SLA?",
+        "category": "multi_hop",
+        "expected_answer": "The API returns HTTP 429 Too Many Requests with Retry-After, and customer-caused 429 throttling is excluded from SLA downtime.",
+        "actual_answer": "Rate Limiting and Abuse Prevention Public search endpoints are limited to 60 requests per minute per client IP, while computationally expensive LLM chat and document upload routes are capped at 30 requests per minute. [C1]",
+        "retrieved_doc_ids": [
+          "03_api_security_policy.pdf",
+          "07_kubernetes_deployment_notes.txt",
+          "04_incident_postmortem_2026_09.pdf",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [
+          "14c33f4d-3e55-445e-8c8a-d5687f492320"
+        ],
+        "failure_category": "context_construction_failure",
+        "root_cause": "Multi-hop evidence was split; only partial chunks fit into top_k context.",
+        "suggested_improvement": "Increase top_k for multi-hop queries or enable parent/neighbor chunk expansion."
+      },
+      {
+        "question_id": "M15",
+        "question": "How do the API security policy and ML guidelines defend against prompt injection and bad retrieval?",
+        "category": "multi_hop",
+        "expected_answer": "Untrusted doc chunks are wrapped in XML delimiters with control tokens stripped, and CI enforces >=0.85 Correct Refusal Rate on unanswerable queries.",
+        "actual_answer": "Untrusted Document and Prompt Injection Controls Uploaded user documents (PDF, DOCX, Markdown, TXT) are classified as untrusted external input. [C1]",
+        "retrieved_doc_ids": [
+          "03_api_security_policy.pdf",
+          "04_incident_postmortem_2026_09.pdf",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [
+          "60fd8955-5958-402a-a3e5-9263464caab7"
+        ],
+        "failure_category": "context_construction_failure",
+        "root_cause": "Multi-hop evidence was split; only partial chunks fit into top_k context.",
+        "suggested_improvement": "Increase top_k for multi-hop queries or enable parent/neighbor chunk expansion."
+      },
+      {
+        "question_id": "M16",
+        "question": "Which two retrieval components run in under 20 ms total according to the ML serving table, and how are they combined?",
+        "category": "multi_hop",
+        "expected_answer": "BM25Okapi (<15 ms) and RRF fusion (<2 ms) run under 17 ms, combining BM25 with Dense (<25 ms) using RRF k=60.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "04_incident_postmortem_2026_09.pdf",
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "M17",
+        "question": "How does CloudScale protect both synchronous gRPC calls and asynchronous export queues from cascading failures?",
+        "category": "multi_hop",
+        "expected_answer": "Synchronous gRPC uses a 1200 ms deadline + circuit breaker (5 failures/10s -> 30s open); async queues use 180s visibility timeout + 4 retries to exports.dlq.",
+        "actual_answer": "Asynchronous Worker Queues Background export jobs (CSV and PDF invoices) run on dedicated worker pods reading from the `exports.jobs` queue. [C1] Service-to-Service Communication and Deadlines Internal synchronous calls between the API Gateway and downstream Order, Inventory, and Billing services use gRPC over mutual TLS (mTLS). [C2] Every gRPC client enforces a strict 1200 millisecond deadline (`grpc_deadline_ms=1200`) and wraps downstream calls in a circuit breaker that opens after 5 consecutive 5xx failures within a 10-second sliding window. [C2]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.67); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "M18",
+        "question": "What TLS versions are allowed for external ingress vs internal service-to-service gRPC calls?",
+        "category": "multi_hop",
+        "expected_answer": "External ingress enforces TLS 1.3 (TLS 1.2 only for legacy webhooks); internal gRPC uses mutual TLS (mTLS).",
+        "actual_answer": "Service-to-Service Communication and Deadlines Internal synchronous calls between the API Gateway and downstream Order, Inventory, and Billing services use gRPC over mutual TLS (mTLS). [C1] Transport Security and TLS Configuration External ingress enforces TLS 1.3 with TLS 1.2 permitted only for legacy enterprise webhooks using ECDHE cipher suites. [C2] Every gRPC client enforces a strict 1200 millisecond deadline (`grpc_deadline_ms=1200`) and wraps downstream calls in a circuit breaker that opens after 5 consecutive 5xx failures within a 10-second sliding window. [C1]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "03_api_security_policy.pdf",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.33); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "T02",
+        "question": "What is the exact query prefix required when embedding queries with BAAI/bge-small-en-v1.5?",
+        "category": "technical_terminology",
+        "expected_answer": "'Represent this sentence for searching relevant passages: '.",
+        "actual_answer": "DocuMind standardizes on BAAI/bge-small-en-v1.5 (384 dimensions, 512-token context window) for dense retrieval because it fits within 135 MB in FP32 and encodes 32-chunk batches in under 90 ms on a 2-vCPU container. [C1] Component | Model / Algorithm | Target Latency Budget | Notes Dense Encoder | BAAI/bge-small-en-v1.5 | < 25 ms / query | 384-dim L2-normalized Sparse Retriever | BM25Okapi / pg tsvector | < 15 ms / query | Preserves hyphenated terms Fusion | RRF (k=60) | < 2 ms / query | Rank-based combination Reranker | ms-marco-MiniLM-L-6-v2 | < 180 ms / 20 pairs | CPU-friendly 6-layer MiniLM. [C3] HNSW Vector Index Parameters For 384-dimensional normalized `BAAI/bge-small-en-v1.5` embeddings, build the HNSW index with `vector_cosine_ops`, `m = 16`, and `ef_construction = 64`. [C2] When using BGE v1.5 models, queries should be prefixed with 'Represent this sentence for searching relevant passages: ' while document chunks are indexed without a prefix. [C1]",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.25); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "T13",
+        "question": "What does RFC stand for in the engineering handbook?",
+        "category": "technical_terminology",
+        "expected_answer": "Request for Comments, required for schema/API/retrieval changes with 48-hour senior review.",
+        "actual_answer": "Core Collaboration Hours and RFC Process Distributed engineering teams maintain 4 hours of overlapping core collaboration time daily from 13:00 UTC to 17:00 UTC. [C1] Architectural changes affecting database schemas, public APIs, or retrieval pipelines require a written Request for Comments (RFC) reviewed by at least two senior engineers for 48 hours before implementation begins. [C1]",
+        "retrieved_doc_ids": [
+          "08_remote_engineering_handbook.txt",
+          "01_cloudscale_architecture.md",
+          "04_incident_postmortem_2026_09.pdf",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "08_remote_engineering_handbook.txt"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "T14",
+        "question": "What does JWKS stand for in CloudScale authentication?",
+        "category": "technical_terminology",
+        "expected_answer": "Cached JWKS public keys refreshed every 6 hours to verify stateless JWTs at the edge.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "06_customer_sla_enterprise.docx",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "T15",
+        "question": "What does RRF k=60 control in hybrid retrieval?",
+        "category": "technical_terminology",
+        "expected_answer": "The Reciprocal Rank Fusion constant combining BM25 and dense cosine rankings.",
+        "actual_answer": "Reciprocal Rank Fusion (RRF) combines BM25 and dense cosine rankings using k = 60. [C1] Component | Model / Algorithm | Target Latency Budget | Notes Dense Encoder | BAAI/bge-small-en-v1.5 | < 25 ms / query | 384-dim L2-normalized Sparse Retriever | BM25Okapi / pg tsvector | < 15 ms / query | Preserves hyphenated terms Fusion | RRF (k=60) | < 2 ms / query | Rank-based combination Reranker | ms-marco-MiniLM-L-6-v2 | < 180 ms / 20 pairs | CPU-friendly 6-layer MiniLM. [C2] Unlike raw score averaging, RRF requires zero per-corpus calibration and prevents outlier BM25 term-frequency spikes from dominating semantic matches. [C1] All retrieval ablations must be evaluated on the held-out 80-question test split using identical relevance labels, reserving the 40-question dev split for threshold tuning. [C1]",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "02_postgres_pgvector_runbook.md",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.50); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "A01",
+        "question": "What is the timeout configured in the system?",
+        "category": "ambiguous",
+        "expected_answer": "Multiple timeouts exist: gRPC calls use 1200 ms, circuit breaker stays open 30 s, Redis cache TTL is 300 s, and export workers have a 180 s visibility timeout.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "01_cloudscale_architecture.md",
+          "05_ml_serving_guidelines.docx",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [
+          "d416e45e-418e-4b12-8853-2a71f0a343ca"
+        ],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "A02",
+        "question": "What is the size limit or cap?",
+        "category": "ambiguous",
+        "expected_answer": "There is a 25 MB upload limit, a 512-token embedding window, a 50-item rerank_top_n schema cap, and a 2Gi container memory limit.",
+        "actual_answer": "Connection Pooling Use PgBouncer in transaction pooling mode in front of PostgreSQL with `default_pool_size = 40` and `max_client_conn = 400`. [C1] Containers exceeding their memory limit are terminated by the Linux kernel OOM killer with exit code 137 (SIGKILL). [C2] Always pre-download Hugging Face weights into the container image or a shared read-only PersistentVolumeClaim so pod autoscaling does not stall waiting on external downloads. [C2] Scheduled maintenance announced at least 72 hours in advance and customer-caused rate-limit throttling (HTTP 429) are excluded from downtime calculations. [C5]",
+        "retrieved_doc_ids": [
+          "02_postgres_pgvector_runbook.md",
+          "07_kubernetes_deployment_notes.txt",
+          "03_api_security_policy.pdf",
+          "05_ml_serving_guidelines.docx",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_chunks_missed": [
+          "7cb70fa0-28fa-4740-8dfc-202e7cefb1a3",
+          "7d4724eb-cf13-4c8b-a7cc-65cb303e01fc"
+        ],
+        "failure_category": "ranking_failure",
+        "root_cause": "Relevant chunk was in candidate pool but ranked below top_k.",
+        "suggested_improvement": "Increase top_k or re-evaluate cross-encoder weighting."
+      },
+      {
+        "question_id": "A03",
+        "question": "How long is the retention or expiry window?",
+        "category": "ambiguous",
+        "expected_answer": "Kafka events archive after 7 days, JWTs expire after 15 minutes, API keys rotate every 90 days, and audit logs are retained for 365 days.",
+        "actual_answer": "Caching and Session State Hot product catalog lookups are cached in Redis Cluster with a Time-To-Live (TTL) of 300 seconds and a jitter of plus or minus 30 seconds to avoid thundering-herd cache stampedes. [C1] User session tokens are never stored in Redis; instead, stateless short-lived JWTs with a 15-minute expiry are validated locally at the edge gateway using cached JWKS public keys refreshed every 6 hours. [C1] Retrieval pipelines must wrap extracted text in explicit XML delimiters before passing context to any language model and strip or neutralize control tokens such as <|im_start|> or [INST]. [C2] Audit Logging and Data Retention Every authenticated API call must emit a structured JSON log containing a UUIDv4 X-Request-ID, client IP hash, endpoint path, HTTP status code, and latency in milliseconds. [C2]",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "03_api_security_policy.pdf",
+          "06_customer_sla_enterprise.docx",
+          "04_incident_postmortem_2026_09.pdf",
+          "08_remote_engineering_handbook.txt"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Relevant chunks retrieved, but generated answer missed key expected facts.",
+        "suggested_improvement": "Refine synthesis ranking or prompt instructions for direct fact extraction."
+      },
+      {
+        "question_id": "A04",
+        "question": "What are the latency targets?",
+        "category": "ambiguous",
+        "expected_answer": "Embedding <25 ms, BM25 <15 ms, RRF <2 ms, reranker <180 ms, normal p95 <250 ms, while during INC-2026-0914 p99 hit 8,400 ms.",
+        "actual_answer": "Component | Model / Algorithm | Target Latency Budget | Notes Dense Encoder | BAAI/bge-small-en-v1.5 | < 25 ms / query | 384-dim L2-normalized Sparse Retriever | BM25Okapi / pg tsvector | < 15 ms / query | Preserves hyphenated terms Fusion | RRF (k=60) | < 2 ms / query | Rank-based combination Reranker | ms-marco-MiniLM-L-6-v2 | < 180 ms / 20 pairs | CPU-friendly 6-layer MiniLM. [C1] Rolling back `rerank_top_n` to 20 and temporarily shedding non-critical batch evaluation traffic restored p95 latency below 250 ms by 14:49 UTC. [C2] Executive Summary and Impact On September 14, 2026, between 14:12 UTC and 14:49 UTC (37 minutes total duration), the DocuMind query service experienced a 42% HTTP 503 error rate and p99 latency surged from 310 ms to 8,400 ms. [C3] Audit Logging and Data Retention Every authenticated API call must emit a structured JSON log containing a UUIDv4 X-Request-ID, client IP hash, endpoint path, HTTP status code, and latency in milliseconds. [C5]",
+        "retrieved_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "04_incident_postmortem_2026_09.pdf",
+          "06_customer_sla_enterprise.docx",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "05_ml_serving_guidelines.docx",
+          "04_incident_postmortem_2026_09.pdf"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.25); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "A05",
+        "question": "What is the 48-hour rule mentioned in the docs?",
+        "category": "ambiguous",
+        "expected_answer": "Both RFC reviews and blameless postmortem publication have a 48-hour timeline.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "08_remote_engineering_handbook.txt",
+          "04_incident_postmortem_2026_09.pdf",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "08_remote_engineering_handbook.txt"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "A06",
+        "question": "What does the number 40 refer to in the infrastructure configuration?",
+        "category": "ambiguous",
+        "expected_answer": "Both default hnsw.ef_search = 40 in pgvector and PgBouncer default_pool_size = 40.",
+        "actual_answer": "Connection Pooling Use PgBouncer in transaction pooling mode in front of PostgreSQL with `default_pool_size = 40` and `max_client_conn = 400`. [C1] Because cross-encoder scoring scales linearly with the number of query-passage pairs, CPU saturation triggered gRPC gateway timeouts at 1200 ms. [C2] Downstream clients without jittered exponential backoff immediately retried, creating a 4x retry storm that exhausted the PgBouncer connection pool of 40 connections. [C2] Transport Security and TLS Configuration External ingress enforces TLS 1.3 with TLS 1.2 permitted only for legacy enterprise webhooks using ECDHE cipher suites. [C3]",
+        "retrieved_doc_ids": [
+          "02_postgres_pgvector_runbook.md",
+          "04_incident_postmortem_2026_09.pdf",
+          "03_api_security_policy.pdf",
+          "06_customer_sla_enterprise.docx",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_chunks_missed": [
+          "7abe645f-a935-48fb-91fe-3cb691392db1"
+        ],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.50); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "A07",
+        "question": "What is the rate limit or concurrency limit?",
+        "category": "ambiguous",
+        "expected_answer": "Public search allows 60 req/min, chat/upload allows 30 req/min, PostgreSQL max_connections <= 150, and PgBouncer max_client_conn = 400.",
+        "actual_answer": "Scheduled maintenance announced at least 72 hours in advance and customer-caused rate-limit throttling (HTTP 429) are excluded from downtime calculations. [C2] Before promoting a new embedding model or chunking configuration to production, automated CI evaluation must pass three gates: Recall@5 >= 0.80, MRR@10 >= 0.70, and Correct Refusal Rate >= 0.85 on unanswerable queries. [C3] Severity | Definition | First Response Target | Update Cadence P1 (Critical) | Production outage or >10% error rate | 15 minutes | Every 30 minutes P2 (High) | Degraded performance without full outage | 1 hour | Every 2 hours P3 (Normal) | Non-blocking bug or configuration question | 8 business hours | Daily. [C5]",
+        "retrieved_doc_ids": [
+          "03_api_security_policy.pdf",
+          "06_customer_sla_enterprise.docx",
+          "05_ml_serving_guidelines.docx",
+          "07_kubernetes_deployment_notes.txt"
+        ],
+        "relevant_doc_ids": [
+          "03_api_security_policy.pdf",
+          "02_postgres_pgvector_runbook.md"
+        ],
+        "relevant_chunks_missed": [
+          "8da10745-6f2b-4ce7-bc1d-833e40a01530"
+        ],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.33); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "A08",
+        "question": "What are the 30-day or 30-second rules?",
+        "category": "ambiguous",
+        "expected_answer": "Circuit breaker stays open 30 seconds, SLA credit claims have 30 calendar days, new hires have 30 days for office stipend, and P1 updates occur every 30 minutes.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "06_customer_sla_enterprise.docx",
+          "01_cloudscale_architecture.md",
+          "08_remote_engineering_handbook.txt"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "A11",
+        "question": "What happens when something fails repeatedly?",
+        "category": "ambiguous",
+        "expected_answer": "Circuit breaker opens after 5 consecutive 5xx failures; export jobs move to exports.dlq after 4 failed attempts.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "04_incident_postmortem_2026_09.pdf",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "A12",
+        "question": "What percentages are configured as thresholds or SLAs?",
+        "category": "ambiguous",
+        "expected_answer": "25% RAM for shared_buffers, 70% CPU for HPA scaling, 5% canary traffic, and 99.95% / 99.90% uptime SLAs.",
+        "actual_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "retrieved_doc_ids": [
+          "06_customer_sla_enterprise.docx",
+          "05_ml_serving_guidelines.docx"
+        ],
+        "relevant_doc_ids": [
+          "02_postgres_pgvector_runbook.md",
+          "07_kubernetes_deployment_notes.txt",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_chunks_missed": [
+          "2afcfb61-c5a8-409e-a582-b376a1b2f608"
+        ],
+        "failure_category": "abstention_failure",
+        "root_cause": "Relevant chunk was retrieved in top_k, but evidence threshold caused a false refusal.",
+        "suggested_improvement": "Calibrate min_evidence_score using dev split precision-recall curve."
+      },
+      {
+        "question_id": "A13",
+        "question": "What is the role of the on-call engineer?",
+        "category": "ambiguous",
+        "expected_answer": "Inspecting exports.dlq messages, responding to Prometheus alerts like HighRerankLatencyP95, and rotating weekly on Tuesdays at 16:00 UTC.",
+        "actual_answer": "Detection and Resolution Prometheus alert `HighRerankLatencyP95` paged the primary on-call engineer at 14:17 UTC (5 minutes after onset). [C1] Each worker has a visibility timeout of 180 seconds and moves messages that fail 4 consecutive attempts into `exports.dlq` (Dead Letter Queue) for manual inspection by the on-call engineer. [C3] On-Call Rotation and Blameless Postmortems Primary and secondary on-call shifts rotate weekly every Tuesday at 16:00 UTC. [C2]",
+        "retrieved_doc_ids": [
+          "04_incident_postmortem_2026_09.pdf",
+          "08_remote_engineering_handbook.txt",
+          "01_cloudscale_architecture.md",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "04_incident_postmortem_2026_09.pdf",
+          "08_remote_engineering_handbook.txt"
+        ],
+        "relevant_chunks_missed": [],
+        "failure_category": "generation_failure",
+        "root_cause": "Low faithfulness (0.33); claims exceeded retrieved context.",
+        "suggested_improvement": "Lower LLM temperature and constrain synthesis to extracted evidence sentences."
+      },
+      {
+        "question_id": "A15",
+        "question": "What happens during traffic spikes?",
+        "category": "ambiguous",
+        "expected_answer": "Redis TTL jitter prevents cache stampedes, HPA scales pods up to 10, rate limiters return HTTP 429, and PgBouncer caps Postgres backends.",
+        "actual_answer": "Never configure PostgreSQL `max_connections` above 150 directly because per-backend memory overhead degrades cache hit ratios during traffic spikes. [C1]",
+        "retrieved_doc_ids": [
+          "02_postgres_pgvector_runbook.md",
+          "03_api_security_policy.pdf",
+          "04_incident_postmortem_2026_09.pdf",
+          "01_cloudscale_architecture.md"
+        ],
+        "relevant_doc_ids": [
+          "01_cloudscale_architecture.md",
+          "07_kubernetes_deployment_notes.txt",
+          "03_api_security_policy.pdf"
+        ],
+        "relevant_chunks_missed": [
+          "3a7d29c0-ef24-4a43-9134-9b551922f027"
+        ],
+        "failure_category": "context_construction_failure",
+        "root_cause": "Multi-hop evidence was split; only partial chunks fit into top_k context.",
+        "suggested_improvement": "Increase top_k for multi-hop queries or enable parent/neighbor chunk expansion."
+      },
+      {
+        "question_id": "U11",
+        "question": "How many days of paid annual PTO do full-time employees receive?",
+        "category": "unanswerable",
+        "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+        "actual_answer": "Hardware and Home-Office Stipend New full-time engineers receive a one-time $1,500 home-office ergonomic equipment stipend within their first 30 days and a $100 monthly internet reimbursement submitted via Expensify by the 5th of each month. [C1]",
+        "retrieved_doc_ids": [
+          "08_remote_engineering_handbook.txt",
+          "06_customer_sla_enterprise.docx"
+        ],
+        "relevant_doc_ids": [],
+        "relevant_chunks_missed": [],
+        "failure_category": "abstention_failure",
+        "root_cause": "System answered an unanswerable question instead of abstaining.",
+        "suggested_improvement": "Raise min_evidence_score or require higher entity overlap before generating."
+      }
+    ]
+  }
+}

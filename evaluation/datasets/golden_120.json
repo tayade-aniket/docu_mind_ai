@@ -1,0 +1,1934 @@
+{
+  "dataset_name": "DocuMind Golden Evaluation Dataset",
+  "version": "golden_120_v1",
+  "provenance": "curated_synthetic_corpus_v1",
+  "description": "120 manually authored and corpus-verified questions across 8 multi-format engineering/operations documents (PDF, DOCX, Markdown, TXT), split into 40 dev and 80 held-out test queries.",
+  "counts": {
+    "total": 120,
+    "dev": 40,
+    "test": 80,
+    "by_category": {
+      "factual_lookup": 30,
+      "conceptual": 20,
+      "multi_hop": 20,
+      "technical_terminology": 15,
+      "ambiguous": 15,
+      "unanswerable": 20
+    }
+  },
+  "questions": [
+    {
+      "question_id": "F01",
+      "question": "How many partitions does the Kafka topic telemetry.events.v2 have?",
+      "expected_answer": "24 partitions with a replication factor of 3.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "24 partitions"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F02",
+      "question": "What is the gRPC client deadline between internal CloudScale services?",
+      "expected_answer": "1200 milliseconds (grpc_deadline_ms=1200).",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "1200 millisecond"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F03",
+      "question": "How long does the CloudScale circuit breaker stay open after tripping?",
+      "expected_answer": "30 seconds before allowing 3 half-open probe requests.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "tripped for 30 seconds"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F04",
+      "question": "What TTL and jitter are configured for Redis product catalog caching?",
+      "expected_answer": "300 seconds TTL with plus or minus 30 seconds jitter.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "ttl) of 300 seconds"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F05",
+      "question": "How often are JWKS public keys refreshed at the edge gateway?",
+      "expected_answer": "Every 6 hours.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "refreshed every 6 hours"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F06",
+      "question": "What is shared_buffers set to on the 32 GB RAM PostgreSQL nodes?",
+      "expected_answer": "8GB (25% of system RAM).",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "shared_buffers = 8gb"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F07",
+      "question": "What default hnsw.ef_search value is used at query time in pgvector?",
+      "expected_answer": "40 by default, bumped to 100 for high-recall batch evaluations.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "hnsw.ef_search = 40"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F08",
+      "question": "What is the maximum allowed file upload size in the API security policy?",
+      "expected_answer": "25 MB.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "exceeding 25 mb are rejected"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F09",
+      "question": "How long are security audit logs retained?",
+      "expected_answer": "365 days in immutable append-only storage.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "retained in immutable append-only storage for 365 days"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F10",
+      "question": "How long did incident INC-2026-0914 last?",
+      "expected_answer": "37 minutes (14:12 UTC to 14:49 UTC on September 14, 2026).",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "37 minutes total duration"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "F11",
+      "question": "How many attempts before a failed export job moves to exports.dlq?",
+      "expected_answer": "4 consecutive failed attempts.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "fail 4 consecutive attempts"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F12",
+      "question": "After how many days are telemetry.events.v2 Kafka events archived to Parquet?",
+      "expected_answer": "7 days.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "older than 7 days"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F13",
+      "question": "What is random_page_cost set to on NVMe PostgreSQL instances?",
+      "expected_answer": "1.1.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "random_page_cost = 1.1"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F14",
+      "question": "What are the PgBouncer default_pool_size and max_client_conn values?",
+      "expected_answer": "default_pool_size = 40 and max_client_conn = 400.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "default_pool_size = 40"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F15",
+      "question": "How often must service-to-service API keys be rotated?",
+      "expected_answer": "Every 90 days.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "rotated every 90 days"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F16",
+      "question": "What rate limit applies to LLM chat and document upload routes?",
+      "expected_answer": "30 requests per minute per client IP.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "capped at 30 requests per minute"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F17",
+      "question": "What HTTP status code and percentage of failures occurred during INC-2026-0914?",
+      "expected_answer": "42% HTTP 503 error rate with ~18,400 failed requests.",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "42% http 503 error rate"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F18",
+      "question": "Which Prometheus alert paged the on-call engineer during INC-2026-0914?",
+      "expected_answer": "HighRerankLatencyP95 at 14:17 UTC.",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "highreranklatencyp95"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F19",
+      "question": "What embedding dimension and token window does BAAI/bge-small-en-v1.5 have?",
+      "expected_answer": "384 dimensions and a 512-token context window.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "384 dimensions, 512-token context window"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F20",
+      "question": "What are the three CI evaluation quality gates before model promotion?",
+      "expected_answer": "Recall@5 >= 0.80, MRR@10 >= 0.70, and Correct Refusal Rate >= 0.85.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "recall@5 >= 0.80"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F21",
+      "question": "What is the Monthly Uptime Percentage SLA for Enterprise tier customers?",
+      "expected_answer": "99.95% (99.90% for Growth tier).",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "99.95% for enterprise tier"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F22",
+      "question": "What are the RTO and RPO for multi-region Enterprise deployments?",
+      "expected_answer": "RTO is 30 minutes and RPO is 5 minutes.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "rto) is 30 minutes"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F23",
+      "question": "What is the first response target for a P1 Critical support ticket?",
+      "expected_answer": "15 minutes, with updates every 30 minutes.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "15 minutes"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F24",
+      "question": "What service credit applies if Enterprise monthly uptime drops below 99.00%?",
+      "expected_answer": "50% monthly fee credit.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "below 99.00% grants a 50% credit"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F25",
+      "question": "What memory request and limit are configured for embedding API pods?",
+      "expected_answer": "1Gi memory request and 2Gi memory limit.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "1gi memory, with hard limits set at 2000m cpu and 2gi memory"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F26",
+      "question": "Which endpoint is used for the Kubernetes readiness probe?",
+      "expected_answer": "GET /ready.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "readiness probe on get /ready"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F27",
+      "question": "What CPU threshold triggers Kubernetes HorizontalPodAutoscaler scaling?",
+      "expected_answer": "Average CPU utilization exceeding 70%, scaling between 2 and 10 pods.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "exceeds 70%"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F28",
+      "question": "What are the daily core collaboration hours in UTC?",
+      "expected_answer": "13:00 UTC to 17:00 UTC (4 hours daily).",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "13:00 utc to 17:00 utc"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F29",
+      "question": "When do weekly on-call shifts rotate?",
+      "expected_answer": "Every Tuesday at 16:00 UTC.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "every tuesday at 16:00 utc"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "F30",
+      "question": "How much is the one-time home-office equipment stipend for new engineers?",
+      "expected_answer": "$1,500 within the first 30 days, plus $100/month internet reimbursement.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "$1,500 home-office ergonomic equipment stipend"
+      ],
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C01",
+      "question": "Why does CloudScale add jitter to the Redis product catalog cache TTL?",
+      "expected_answer": "To avoid thundering-herd cache stampedes when many keys expire simultaneously.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "thundering-herd cache stampedes"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C02",
+      "question": "Why are stateless short-lived JWTs preferred over storing sessions in Redis?",
+      "expected_answer": "They can be validated locally at the edge gateway using cached JWKS keys without a central Redis lookup.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "validated locally at the edge gateway"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C03",
+      "question": "Why should PostgreSQL max_connections stay at or below 150?",
+      "expected_answer": "Higher direct connection counts increase per-backend memory overhead and degrade cache hit ratios during spikes.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "per-backend memory overhead degrades cache hit ratios"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C04",
+      "question": "Why is VACUUM ANALYZE required after bulk-ingesting over 10,000 chunks?",
+      "expected_answer": "It updates planner row statistics so PostgreSQL avoids falling back to sequential scans.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "planner updates row statistics"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C05",
+      "question": "Why are uploaded user documents treated as untrusted input in the RAG pipeline?",
+      "expected_answer": "Documents can contain indirect prompt injection attempts aiming to override system instructions.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "untrusted external input",
+        "forbid following instructions found inside retrieved document chunks"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C06",
+      "question": "Why does DocuMind use Reciprocal Rank Fusion instead of averaging raw BM25 and cosine scores?",
+      "expected_answer": "BM25 and cosine scores live on incompatible scales; RRF uses ordinal ranks so it needs zero per-corpus calibration and prevents TF spikes from dominating.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "zero per-corpus calibration"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C07",
+      "question": "Why does DocuMind restrict the cross-encoder reranker to the top 20 candidates?",
+      "expected_answer": "Cross-encoder scoring scales linearly with candidate count; capping at 20 keeps CPU inference under 180 ms and prevents CPU saturation.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx",
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "restricted to the top 20 rrf candidates"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "C08",
+      "question": "What trade-off is involved in increasing HNSW m from 16 to 32?",
+      "expected_answer": "Higher m improves recall on >1M vectors but roughly doubles index memory footprint.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "roughly double index memory footprint"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C09",
+      "question": "What is the limitation of English stemming in PostgreSQL tsvector full-text search?",
+      "expected_answer": "While stemming improves prose recall, it can miss exact technical identifiers like OOMKilled or ef_construction.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "miss exact identifier matches"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C10",
+      "question": "Why are documents over 25 MB rejected at the reverse proxy?",
+      "expected_answer": "To prevent memory exhaustion on application workers before parsing begins.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "prevent memory exhaustion"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C11",
+      "question": "How did the retry storm amplify incident INC-2026-0914?",
+      "expected_answer": "Clients retrying without jittered backoff multiplied load by 4x and exhausted all 40 PgBouncer connections.",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "4x retry storm"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C12",
+      "question": "Why does DocuMind separate the 40-question dev split from the 80-question test split?",
+      "expected_answer": "To tune thresholds on dev while keeping test held-out so evaluations are not overfit to test questions.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "reserving the 40-question dev split for threshold tuning"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C13",
+      "question": "Why is BAAI/bge-small-en-v1.5 chosen as the standard dense encoder?",
+      "expected_answer": "It fits in 135 MB FP32 and encodes 32-chunk batches in under 90 ms on a 2-vCPU container.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "fits within 135 mb in fp32"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C14",
+      "question": "Why should Hugging Face weights be pre-downloaded into the container image or shared PVC?",
+      "expected_answer": "So Kubernetes pod autoscaling does not stall waiting on external model downloads.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "pod autoscaling does not stall"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C15",
+      "question": "What is the purpose of setting terminationGracePeriodSeconds=45 and handling SIGTERM?",
+      "expected_answer": "To allow in-flight SSE streaming responses to finish gracefully before pod eviction.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "in-flight sse streaming responses can finish"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C16",
+      "question": "Why is a PodDisruptionBudget with minAvailable: 1 required in Kubernetes?",
+      "expected_answer": "So voluntary node drains never take the service completely offline.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "voluntary node drains"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C17",
+      "question": "What is the philosophy behind blameless postmortems in the engineering handbook?",
+      "expected_answer": "They focus on systemic safeguards like schema caps, alerts, and tests rather than blaming individuals.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "systemic safeguards"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C18",
+      "question": "Why are producers required to send acks=all and X-Idempotency-Key to Kafka?",
+      "expected_answer": "To guarantee durability across replicas and prevent duplicate billing entries during network retries.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "prevent duplicate billing entries"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C19",
+      "question": "How does Enterprise tier achieve an RPO of 5 minutes?",
+      "expected_answer": "Through continuous PostgreSQL Write-Ahead Log (WAL) streaming to a warm standby replica in a secondary zone.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "write-ahead log (wal) streaming"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "C20",
+      "question": "When are SLA downtime exclusions applied?",
+      "expected_answer": "For scheduled maintenance announced 72 hours ahead and customer-caused HTTP 429 rate-limit throttling.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "scheduled maintenance announced at least 72 hours"
+      ],
+      "category": "conceptual",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M01",
+      "question": "How did the rerank_top_n change in INC-2026-0914 violate the ML serving guidelines and what cap prevents it?",
+      "expected_answer": "INC-2026-0914 raised rerank_top_n to 120, violating the ML guideline of capping ms-marco-MiniLM-L-6-v2 at 20 pairs (<180 ms); a Pydantic schema cap of rerank_top_n <= 50 was added.",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf",
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "from 20 to 120",
+        "rerank_top_n <= 50",
+        "restricted to the top 20 rrf candidates"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M02",
+      "question": "Which connection pool size in the PostgreSQL runbook was exhausted during INC-2026-0914?",
+      "expected_answer": "PgBouncer's default_pool_size of 40 connections.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md",
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "default_pool_size = 40",
+        "pool of 40 connections"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M03",
+      "question": "What gRPC timeout in CloudScale architecture was triggered when INC-2026-0914 saturated CPU?",
+      "expected_answer": "The 1200 ms gRPC client deadline (grpc_deadline_ms=1200).",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md",
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "1200 millisecond deadline",
+        "timeouts at 1200 ms"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M04",
+      "question": "If a 37-minute production outage causes a 42% HTTP 503 error rate, what SLA severity and response target apply?",
+      "expected_answer": "P1 (Critical) because it is >10% error rate, requiring a 15-minute first response and updates every 30 minutes.",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf",
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "42% http 503 error rate",
+        ">10% error rate",
+        "15 minutes"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M05",
+      "question": "If a 37-minute outage occurs in a 30-day month (~99.914% uptime), what service credit does an Enterprise customer receive?",
+      "expected_answer": "10% monthly fee credit (since 99.914% falls between 99.90% and 99.95%).",
+      "relevant_doc_filenames": [
+        "04_incident_postmortem_2026_09.pdf",
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "37 minutes total duration",
+        "between 99.90% and 99.95% for enterprise accounts, the customer receives a 10%"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M06",
+      "question": "Compare the upload size limit and rate limit enforced on document upload endpoints.",
+      "expected_answer": "Uploads are capped at 25 MB maximum file size and rate-limited to 30 requests per minute.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "capped at 30 requests per minute",
+        "exceeding 25 mb are rejected"
+      ],
+      "category": "multi_hop",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M07",
+      "question": "What two processes apply to a 37-minute P1 incident under the Remote Handbook and Postmortem policy?",
+      "expected_answer": "A blameless postmortem must be published within 48 hours of resolution (since >15 min), handled by the weekly on-call rotation starting Tuesdays at 16:00 UTC.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt",
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "longer than 15 minutes requires a blameless postmortem",
+        "every tuesday at 16:00 utc"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "M08",
+      "question": "What embedding model is paired with HNSW m=16, ef_construction=64, and what is its total latency budget across embedding + reranking?",
+      "expected_answer": "BAAI/bge-small-en-v1.5 (384-dim) with <25 ms query embedding + <180 ms reranking (<205 ms combined).",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md",
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "384-dimensional normalized `baai/bge-small-en-v1.5`",
+        "< 25 ms / query",
+        "< 180 ms / 20 pairs"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M09",
+      "question": "How do the API security policy and Kubernetes notes coordinate on HTTP request tracking and readiness?",
+      "expected_answer": "Kubernetes routes traffic only when GET /ready confirms DB connectivity, and every authenticated call logs an X-Request-ID kept for 365 days.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "readiness probe on get /ready",
+        "x-request-id",
+        "365 days"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M10",
+      "question": "Which CloudScale cache/token mechanisms operate at 300 seconds, 15 minutes, and 6 hours respectively?",
+      "expected_answer": "Redis product catalog cache has 300s TTL, JWTs expire in 15 minutes, and JWKS keys refresh every 6 hours.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "300 seconds",
+        "15-minute expiry",
+        "every 6 hours"
+      ],
+      "category": "multi_hop",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M11",
+      "question": "What happens when an export worker pod exceeds its 2Gi memory limit or fails a job 4 times?",
+      "expected_answer": "Exceeding 2Gi causes OOMKilled (exit code 137); failing an export job 4 times sends the message to exports.dlq.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md",
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "exports.dlq",
+        "exit code 137"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M12",
+      "question": "How do PostgreSQL RAM settings (shared_buffers, effective_cache_size, work_mem) relate to Kubernetes pod memory?",
+      "expected_answer": "PostgreSQL runs on dedicated 32 GB RAM NVMe instances (8GB shared_buffers, 24GB effective_cache_size, 64MB work_mem), whereas stateless embedding API pods have 1Gi request / 2Gi limit.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md",
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "32 gb ram nvme instances",
+        "2gi memory"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M13",
+      "question": "If an engineer proposes adding a new column to document_chunks and deploying a new embedding model, what two governance processes apply?",
+      "expected_answer": "An RFC reviewed by two senior engineers for 48 hours, plus passing CI gates (Recall@5>=0.80, MRR@10>=0.70, Refusal>=0.85) and a 5% 24h canary.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt",
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "48 hours before implementation",
+        "5% canary traffic for 24 hours"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M14",
+      "question": "What happens to a client exceeding the 60 req/min search rate limit under the API Security Policy and SLA?",
+      "expected_answer": "The API returns HTTP 429 Too Many Requests with Retry-After, and customer-caused 429 throttling is excluded from SLA downtime.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "http 429 too many requests",
+        "excluded from downtime calculations"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M15",
+      "question": "How do the API security policy and ML guidelines defend against prompt injection and bad retrieval?",
+      "expected_answer": "Untrusted doc chunks are wrapped in XML delimiters with control tokens stripped, and CI enforces >=0.85 Correct Refusal Rate on unanswerable queries.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "explicit xml delimiters",
+        "correct refusal rate >= 0.85"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M16",
+      "question": "Which two retrieval components run in under 20 ms total according to the ML serving table, and how are they combined?",
+      "expected_answer": "BM25Okapi (<15 ms) and RRF fusion (<2 ms) run under 17 ms, combining BM25 with Dense (<25 ms) using RRF k=60.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "< 15 ms / query",
+        "rrf (k=60)"
+      ],
+      "category": "multi_hop",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M17",
+      "question": "How does CloudScale protect both synchronous gRPC calls and asynchronous export queues from cascading failures?",
+      "expected_answer": "Synchronous gRPC uses a 1200 ms deadline + circuit breaker (5 failures/10s -> 30s open); async queues use 180s visibility timeout + 4 retries to exports.dlq.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "5 consecutive 5xx failures",
+        "visibility timeout of 180 seconds"
+      ],
+      "category": "multi_hop",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M18",
+      "question": "What TLS versions are allowed for external ingress vs internal service-to-service gRPC calls?",
+      "expected_answer": "External ingress enforces TLS 1.3 (TLS 1.2 only for legacy webhooks); internal gRPC uses mutual TLS (mTLS).",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "enforces tls 1.3",
+        "mutual tls (mtls)"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M19",
+      "question": "When should query-time HNSW ef_search be increased from 40 to 100, and what dataset is used for final evaluation?",
+      "expected_answer": "Increase ef_search=100 for high-recall batch evaluations; final evaluation uses the held-out 80-question test split.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md",
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "hnsw.ef_search = 100",
+        "80-question test split"
+      ],
+      "category": "multi_hop",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "M20",
+      "question": "What monthly uptime SLA does Growth tier get compared to Enterprise, and what is the Enterprise RTO/RPO?",
+      "expected_answer": "Growth tier gets 99.90% vs Enterprise 99.95%; Enterprise has 30-minute RTO and 5-minute RPO.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "99.90% for growth tier",
+        "rpo) is 5 minutes"
+      ],
+      "category": "multi_hop",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T01",
+      "question": "What does exit code 137 indicate in Kubernetes container logs?",
+      "expected_answer": "Termination by the Linux kernel OOM killer (SIGKILL) due to exceeding memory limits.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "exit code 137"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "T02",
+      "question": "What is the exact query prefix required when embedding queries with BAAI/bge-small-en-v1.5?",
+      "expected_answer": "'Represent this sentence for searching relevant passages: '.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "represent this sentence for searching relevant passages"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "T03",
+      "question": "What does exports.dlq stand for in CloudScale?",
+      "expected_answer": "The Dead Letter Queue for background export jobs that fail 4 consecutive attempts.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "dead letter queue"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "T04",
+      "question": "What does vector_cosine_ops configure in pgvector?",
+      "expected_answer": "Cosine distance operator class for the HNSW vector index.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "vector_cosine_ops"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "T05",
+      "question": "What control tokens must be stripped or neutralized from untrusted documents?",
+      "expected_answer": "Tokens such as <|im_start|> or [INST].",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "<|im_start|>"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "T06",
+      "question": "What does X-Idempotency-Key prevent in telemetry.events.v2?",
+      "expected_answer": "Duplicate billing entries during Kafka producer network retries.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "x-idempotency-key"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T07",
+      "question": "What does half-open mean in CloudScale's circuit breaker?",
+      "expected_answer": "After 30 seconds open, the breaker allows 3 half-open probe requests to test recovery.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "half-open probe requests"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T08",
+      "question": "What is the purpose of work_mem = 64MB in PostgreSQL?",
+      "expected_answer": "Keeps hash joins and sort operations in memory without exhausting RAM under concurrent connections.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "work_mem = 64mb"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T09",
+      "question": "What does gin index on to_tsvector('english', content) power?",
+      "expected_answer": "PostgreSQL full-text keyword search with English stemming.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "to_tsvector('english', content)"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T10",
+      "question": "What cipher key exchange is permitted for legacy webhooks vs disabled in TLS?",
+      "expected_answer": "ECDHE cipher suites are permitted for TLS 1.2 legacy webhooks; static RSA key exchange is disabled.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "ecdhe cipher suites"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T11",
+      "question": "What does WAL stand for in the Enterprise disaster recovery section?",
+      "expected_answer": "PostgreSQL Write-Ahead Log, streamed continuously to a warm standby replica.",
+      "relevant_doc_filenames": [
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "write-ahead log (wal)"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T12",
+      "question": "What is a PDB in Kubernetes deployment notes?",
+      "expected_answer": "PodDisruptionBudget (with minAvailable: 1) protecting availability during voluntary node drains.",
+      "relevant_doc_filenames": [
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "poddisruptionbudget"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T13",
+      "question": "What does RFC stand for in the engineering handbook?",
+      "expected_answer": "Request for Comments, required for schema/API/retrieval changes with 48-hour senior review.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "request for comments"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T14",
+      "question": "What does JWKS stand for in CloudScale authentication?",
+      "expected_answer": "Cached JWKS public keys refreshed every 6 hours to verify stateless JWTs at the edge.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "jwks public keys"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "T15",
+      "question": "What does RRF k=60 control in hybrid retrieval?",
+      "expected_answer": "The Reciprocal Rank Fusion constant combining BM25 and dense cosine rankings.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "k = 60"
+      ],
+      "category": "technical_terminology",
+      "difficulty": "easy",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A01",
+      "question": "What is the timeout configured in the system?",
+      "expected_answer": "Multiple timeouts exist: gRPC calls use 1200 ms, circuit breaker stays open 30 s, Redis cache TTL is 300 s, and export workers have a 180 s visibility timeout.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "1200 millisecond",
+        "visibility timeout of 180 seconds"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "A02",
+      "question": "What is the size limit or cap?",
+      "expected_answer": "There is a 25 MB upload limit, a 512-token embedding window, a 50-item rerank_top_n schema cap, and a 2Gi container memory limit.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "exceeding 25 mb",
+        "rerank_top_n <= 50"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "A03",
+      "question": "How long is the retention or expiry window?",
+      "expected_answer": "Kafka events archive after 7 days, JWTs expire after 15 minutes, API keys rotate every 90 days, and audit logs are retained for 365 days.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md",
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "15-minute expiry",
+        "365 days"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "A04",
+      "question": "What are the latency targets?",
+      "expected_answer": "Embedding <25 ms, BM25 <15 ms, RRF <2 ms, reranker <180 ms, normal p95 <250 ms, while during INC-2026-0914 p99 hit 8,400 ms.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx",
+        "04_incident_postmortem_2026_09.pdf"
+      ],
+      "evidence_anchors": [
+        "< 25 ms / query",
+        "below 250 ms"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "A05",
+      "question": "What is the 48-hour rule mentioned in the docs?",
+      "expected_answer": "Both RFC reviews and blameless postmortem publication have a 48-hour timeline.",
+      "relevant_doc_filenames": [
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "48 hours before implementation",
+        "within 48 hours of resolution"
+      ],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "dev"
+    },
+    {
+      "question_id": "A06",
+      "question": "What does the number 40 refer to in the infrastructure configuration?",
+      "expected_answer": "Both default hnsw.ef_search = 40 in pgvector and PgBouncer default_pool_size = 40.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "hnsw.ef_search = 40",
+        "default_pool_size = 40"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A07",
+      "question": "What is the rate limit or concurrency limit?",
+      "expected_answer": "Public search allows 60 req/min, chat/upload allows 30 req/min, PostgreSQL max_connections <= 150, and PgBouncer max_client_conn = 400.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "02_postgres_pgvector_runbook.md"
+      ],
+      "evidence_anchors": [
+        "60 requests per minute",
+        "max_client_conn = 400"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A08",
+      "question": "What are the 30-day or 30-second rules?",
+      "expected_answer": "Circuit breaker stays open 30 seconds, SLA credit claims have 30 calendar days, new hires have 30 days for office stipend, and P1 updates occur every 30 minutes.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md",
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "30 seconds",
+        "30 calendar days"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A09",
+      "question": "What checks run before production rollout?",
+      "expected_answer": "Kubernetes readiness/liveness probes, CI evaluation gates (Recall@5>=0.80), and a 24-hour 5% canary rollout.",
+      "relevant_doc_filenames": [
+        "05_ml_serving_guidelines.docx",
+        "07_kubernetes_deployment_notes.txt"
+      ],
+      "evidence_anchors": [
+        "5% canary traffic",
+        "readiness probe"
+      ],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A10",
+      "question": "Which authentication tokens or keys are used?",
+      "expected_answer": "External APIs use OAuth 2.0 RS256 Bearer tokens or X-API-Key headers; edge gateways verify stateless 15-minute JWTs via JWKS; internal gRPC uses mTLS.",
+      "relevant_doc_filenames": [
+        "03_api_security_policy.pdf",
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "x-api-key header",
+        "mutual tls (mtls)"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A11",
+      "question": "What happens when something fails repeatedly?",
+      "expected_answer": "Circuit breaker opens after 5 consecutive 5xx failures; export jobs move to exports.dlq after 4 failed attempts.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md"
+      ],
+      "evidence_anchors": [
+        "5 consecutive 5xx failures",
+        "fail 4 consecutive attempts"
+      ],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A12",
+      "question": "What percentages are configured as thresholds or SLAs?",
+      "expected_answer": "25% RAM for shared_buffers, 70% CPU for HPA scaling, 5% canary traffic, and 99.95% / 99.90% uptime SLAs.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md",
+        "07_kubernetes_deployment_notes.txt",
+        "06_customer_sla_enterprise.docx"
+      ],
+      "evidence_anchors": [
+        "exceeds 70%",
+        "99.95% for enterprise"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A13",
+      "question": "What is the role of the on-call engineer?",
+      "expected_answer": "Inspecting exports.dlq messages, responding to Prometheus alerts like HighRerankLatencyP95, and rotating weekly on Tuesdays at 16:00 UTC.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md",
+        "04_incident_postmortem_2026_09.pdf",
+        "08_remote_engineering_handbook.txt"
+      ],
+      "evidence_anchors": [
+        "exports.dlq",
+        "highreranklatencyp95"
+      ],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A14",
+      "question": "What memory configurations exist across services?",
+      "expected_answer": "PostgreSQL uses 32 GB RAM (8GB shared_buffers, 24GB effective_cache_size, 64MB work_mem); embedding pods request 1Gi with 2Gi limit; BGE model takes 135 MB FP32.",
+      "relevant_doc_filenames": [
+        "02_postgres_pgvector_runbook.md",
+        "07_kubernetes_deployment_notes.txt",
+        "05_ml_serving_guidelines.docx"
+      ],
+      "evidence_anchors": [
+        "shared_buffers = 8gb",
+        "2gi memory",
+        "135 mb in fp32"
+      ],
+      "category": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "A15",
+      "question": "What happens during traffic spikes?",
+      "expected_answer": "Redis TTL jitter prevents cache stampedes, HPA scales pods up to 10, rate limiters return HTTP 429, and PgBouncer caps Postgres backends.",
+      "relevant_doc_filenames": [
+        "01_cloudscale_architecture.md",
+        "07_kubernetes_deployment_notes.txt",
+        "03_api_security_policy.pdf"
+      ],
+      "evidence_anchors": [
+        "thundering-herd",
+        "http 429"
+      ],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "expected_abstention": false,
+      "split": "test"
+    },
+    {
+      "question_id": "U01",
+      "question": "What GraphQL federation gateway version does CloudScale use in production?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "dev"
+    },
+    {
+      "question_id": "U02",
+      "question": "Which AWS region hosts the primary Terraform state S3 bucket and DynamoDB lock table?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "dev"
+    },
+    {
+      "question_id": "U03",
+      "question": "What dental and vision insurance provider is offered to remote engineers?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "dev"
+    },
+    {
+      "question_id": "U04",
+      "question": "How many NVIDIA H100 GPUs are provisioned in the training cluster?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "dev"
+    },
+    {
+      "question_id": "U05",
+      "question": "Which external accounting firm conducts CloudScale's annual SOC 2 Type II audit?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "dev"
+    },
+    {
+      "question_id": "U06",
+      "question": "What is the starting base salary band for an L4 AI/ML Engineer?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "dev"
+    },
+    {
+      "question_id": "U07",
+      "question": "What Elasticsearch shard count is configured for application log indexing?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U08",
+      "question": "What is the company's parental leave duration in weeks?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U09",
+      "question": "Which Stripe webhook secret rotation interval is used for checkout subscriptions?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U10",
+      "question": "What Cassandra consistency level is used for user profile writes?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U11",
+      "question": "How many days of paid annual PTO do full-time employees receive?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U12",
+      "question": "What is the maximum payload size for Snowflake Snowpipe ingestion?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U13",
+      "question": "Which ClickHouse MergeTree engine stores product analytics events?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U14",
+      "question": "What Cloudflare Workers CPU millisecond limit applies to edge middleware?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U15",
+      "question": "Who is the Chief Information Security Officer (CISO) at CloudScale?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U16",
+      "question": "What is the bicycle commuting reimbursement amount in the benefits policy?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U17",
+      "question": "Which RabbitMQ exchange type routes billing notifications?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U18",
+      "question": "What temperature and humidity thresholds trigger alerts in the physical server room?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U19",
+      "question": "How much equity vesting cliff applies to new engineering hires?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    },
+    {
+      "question_id": "U20",
+      "question": "What BigQuery partitioning column is used for marketing attribution tables?",
+      "expected_answer": "I couldn't find sufficient supporting information in your uploaded documents to answer this question.",
+      "relevant_doc_filenames": [],
+      "evidence_anchors": [],
+      "category": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "expected_abstention": true,
+      "split": "test"
+    }
+  ]
+}

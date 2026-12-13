@@ -1,0 +1,63 @@
+{
+  "title": "DocuMind AI - Production RAG Observability",
+  "uid": "documind-rag-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP Request Rate (req/s)",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(documind_http_requests_total[1m])) by (path, status)",
+          "legendFormat": "{{path}} [{{status}}]"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "RAG Query Latency p50 & p95 (s)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum(rate(documind_rag_query_duration_seconds_bucket[5m])) by (le, strategy))",
+          "legendFormat": "p50 {{strategy}}"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(documind_rag_query_duration_seconds_bucket[5m])) by (le, strategy))",
+          "legendFormat": "p95 {{strategy}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Abstentions Total",
+      "gridPos": { "x": 0, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "sum(documind_abstentions_total)" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Prompt Injections Flagged",
+      "gridPos": { "x": 6, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "documind_prompt_injections_flagged_total" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Token Throughput (tokens/min)",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 6 },
+      "targets": [
+        {
+          "expr": "sum(rate(documind_tokens_total[1m])) by (direction) * 60",
+          "legendFormat": "{{direction}}"
+        }
+      ]
+    }
+  ]
+}

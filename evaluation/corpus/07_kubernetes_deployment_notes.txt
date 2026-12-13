@@ -1,0 +1,10 @@
+KUBERNETES PRODUCTION ROLLOUT AND RESOURCE LIMITS
+
+1. Container Resource Requests and Limits
+API pods serving Sentence Transformers embeddings request 500m CPU and 1Gi memory, with hard limits set at 2000m CPU and 2Gi memory. Containers exceeding their memory limit are terminated by the Linux kernel OOM killer with exit code 137 (SIGKILL). Always pre-download Hugging Face weights into the container image or a shared read-only PersistentVolumeClaim so pod autoscaling does not stall waiting on external downloads.
+
+2. Health Probes and Graceful Shutdown
+Configure the Kubernetes liveness probe on GET /health with initialDelaySeconds=15 and periodSeconds=10, and configure the readiness probe on GET /ready so traffic is routed only after database connectivity passes. Set terminationGracePeriodSeconds=45 and handle SIGTERM so in-flight SSE streaming responses can finish before pod eviction.
+
+3. Autoscaling and Disruption Budgets
+HorizontalPodAutoscaler (HPA) scales API replicas between 2 minimum and 10 maximum pods when average CPU utilization exceeds 70%. Every production deployment must include a PodDisruptionBudget (PDB) with minAvailable: 1 so voluntary node drains never take the service completely offline.

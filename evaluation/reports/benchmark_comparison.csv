@@ -1,0 +1,12 @@
+experiment,group,strategy,chunk_size,top_k,precision@5,recall@5,hit_rate@5,mrr@10,ndcg@10,faithfulness,citation_accuracy,correct_refusal_rate,false_refusal_rate,p50_ms,p95_ms,avg_rerank_ms,projected_gpt4o_mini_cost_per_1k_usd
+Exp1_BM25_Baseline,strategy_comparison,bm25,400,5,0.293,0.915,0.97,0.9226,0.9088,0.6632,0.6944,0.35,0.01,5.87,12.31,0.0,0.0894
+Exp2_Dense_BGE_Small,strategy_comparison,dense,400,5,0.232,0.9,0.94,0.8521,0.8664,0.7722,0.7646,0.55,0.03,72.34,166.69,0.0,0.0873
+Exp3_Hybrid_RRF_k60,strategy_comparison,hybrid,400,5,0.238,0.925,0.98,0.9082,0.9055,0.7417,0.7431,0.35,0.01,75.02,131.33,0.0,0.0911
+Exp4_Hybrid_RRF_CrossEncoder,strategy_comparison,hybrid_rerank,400,5,0.244,0.9383,0.98,0.9503,0.9359,0.9042,0.8333,0.95,0.1,3267.05,6166.88,3704.04,0.0729
+Exp5_ChunkSize_150,chunk_size_ablation,hybrid_rerank,150,5,0.248,0.9433,0.99,0.9513,0.9292,0.9069,0.8278,0.95,0.1,1929.96,3914.95,2203.32,0.0592
+Exp5_ChunkSize_800,chunk_size_ablation,hybrid_rerank,800,5,0.244,0.9383,0.98,0.9503,0.9359,0.9042,0.8333,0.95,0.1,3052.06,4568.95,3104.21,0.0729
+Exp6_TopK_3,top_k_ablation,hybrid_rerank,400,3,0.244,0.9383,0.98,0.9503,0.9359,0.9104,0.8375,0.95,0.1,68.66,132.67,3704.04,0.0535
+Exp6_TopK_10,top_k_ablation,hybrid_rerank,400,10,0.244,0.9383,0.98,0.9503,0.9359,0.9042,0.8333,0.95,0.1,74.59,111.65,3704.04,0.1234
+Exp7_EmbedModel_MiniLM_L6_v2,embedding_model_ablation,dense,400,5,0.232,0.9083,0.95,0.8666,0.8726,0.7764,0.7396,0.4,0.04,38.03,56.47,0.0,0.0846
+Exp8_RerankPool_10,rerank_pool_ablation,hybrid_rerank,400,5,0.248,0.9483,0.98,0.9497,0.931,0.9083,0.8313,0.95,0.11,74.98,131.79,1852.02,0.0719
+Exp8_RerankPool_40,rerank_pool_ablation,hybrid_rerank,400,5,0.244,0.9383,0.98,0.9501,0.9339,0.9042,0.8333,0.95,0.1,308.51,1059.39,359.63,0.0728

@@ -1,0 +1,10 @@
+ENGINEERING ONBOARDING AND REMOTE OPERATIONS HANDBOOK
+
+1. Core Collaboration Hours and RFC Process
+Distributed engineering teams maintain 4 hours of overlapping core collaboration time daily from 13:00 UTC to 17:00 UTC. Architectural changes affecting database schemas, public APIs, or retrieval pipelines require a written Request for Comments (RFC) reviewed by at least two senior engineers for 48 hours before implementation begins.
+
+2. On-Call Rotation and Blameless Postmortems
+Primary and secondary on-call shifts rotate weekly every Tuesday at 16:00 UTC. Any P1 incident or customer-facing outage lasting longer than 15 minutes requires a blameless postmortem document published within 48 hours of resolution. Postmortems focus on systemic safeguards—such as schema caps, alerts, and automated tests—rather than blaming individual engineers.
+
+3. Hardware and Home-Office Stipend
+New full-time engineers receive a one-time $1,500 home-office ergonomic equipment stipend within their first 30 days and a $100 monthly internet reimbursement submitted via Expensify by the 5th of each month.
